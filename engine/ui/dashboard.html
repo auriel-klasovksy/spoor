@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- The dashboard: where the user manages all of their information. Shared by every host. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoor</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 12px; color: #1b1b1b; background: #fafafa; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: #555; margin: 20px 0 6px; }
+  .row { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e5e5e5; }
+  .row label { flex: 0 0 40%; }
+  .row input[type=text], .row textarea, .row select { flex: 1; font: inherit; padding: 6px; }
+  .sens { font-size: 12px; color: #8a1c1c; }
+  button { font: inherit; padding: 6px 10px; }
+  .focus { background: #fff6d5; }
+</style>
+<script src="spoor-engine.js"></script>
+</head>
+<body>
+<h2>Profile and files</h2><div id="profile"></div>
+<h2>Saved answers</h2><div id="bank"></div>
+<h2>Sensitive information</h2><div id="sensitivity"></div>
+<h2>Settings</h2><div id="settings"></div>
+<script>
+const focus = new URLSearchParams(location.search).get('meaning');
+const el = (tag, attrs = {}, ...kids) => { const e = Object.assign(document.createElement(tag), attrs); e.append(...kids); return e; };
+
+async function render() {
+  const spoor = await SpoorHost.open();
+  const a = spoor.answers;
+  const d = a.dashboard();
+  const label = (id) => a.meanings.get(id)?.label ?? id;
+  const sensitive = (id) => SpoorHost.isSensitive ? SpoorHost.isSensitive(a, id) : a.meanings.get(id)?.sensitive;
+
+  const profile = document.getElementById('profile'); profile.replaceChildren();
+  for (const [id, value] of Object.entries(d.profile)) {
+    const input = el('input', { type: 'text', value });
+    input.onchange = () => a.setProfile(id, input.value);
+    const remove = el('button', { textContent: 'Remove', onclick: async () => { await a.removeProfile(id); render(); } });
+    profile.append(el('div', { className: 'row' + (id === focus ? ' focus' : '') }, el('label', { textContent: label(id) }), input, remove));
+  }
+  for (const [id, file] of Object.entries(d.files)) {
+    const remove = el('button', { textContent: 'Remove', onclick: async () => { await a.removeProfile(id); render(); } });
+    profile.append(el('div', { className: 'row' + (id === focus ? ' focus' : '') }, el('label', { textContent: label(id) }), el('span', { textContent: file.name }), remove));
+  }
+  for (const id of ['cv', 'cover_letter_file']) {
+    profile.append(el('div', { className: 'row' }, el('button', { textContent: `Attach ${label(id)}`, onclick: async () => { if (await SpoorHost.attachFile(id)) render(); } })));
+  }
+
+  const bank = document.getElementById('bank'); bank.replaceChildren();
+  for (const [id, entries] of Object.entries(d.bank)) {
+    entries.forEach((entry, i) => {
+      const t = el('textarea', { value: entry.value, rows: 2 });
+      t.onchange = () => a.editAnswer(id, i, t.value);
+      const remove = el('button', { textContent: 'Remove', onclick: async () => { await a.editAnswer(id, i, null); render(); } });
+      bank.append(el('div', { className: 'row' + (id === focus ? ' focus' : '') }, el('label', { textContent: label(id) }), t, remove));
+    });
+  }
+
+  const sens = document.getElementById('sensitivity'); sens.replaceChildren();
+  for (const m of d.meanings) {
+    const override = d.settings.sensitivityOverrides[m.id];
+    const value = override === undefined ? m.sensitive : override;
+    const box = el('input', { type: 'checkbox', checked: value });
+    box.onchange = () => a.setSensitivity(m.id, box.checked);
+    const reuse = el('input', { type: 'checkbox', checked: d.settings.sensitiveReuse.all || d.settings.sensitiveReuse.meanings.includes(m.id), disabled: !value });
+    reuse.onchange = async () => {
+      const s = a.settings.sensitiveReuse;
+      await a.updateSettings({ sensitiveReuse: { all: s.all, meanings: reuse.checked ? [...s.meanings, m.id] : s.meanings.filter((x) => x !== m.id) } });
+    };
+    sens.append(el('div', { className: 'row' }, el('label', { textContent: m.label }), el('span', { className: 'sens' }, box, ' sensitive'), el('span', {}, reuse, ' reuse without asking')));
+  }
+
+  const settings = document.getElementById('settings'); settings.replaceChildren();
+  const reuse = el('select', {}, el('option', { value: 'ask', textContent: 'Ask before reusing saved answers' }), el('option', { value: 'always', textContent: 'Always accept saved answers' }));
+  reuse.value = d.settings.reuseAnswers;
+  reuse.onchange = () => a.updateSettings({ reuseAnswers: reuse.value });
+  const allSens = el('input', { type: 'checkbox', checked: d.settings.sensitiveReuse.all });
+  allSens.onchange = () => a.updateSettings({ sensitiveReuse: { ...a.settings.sensitiveReuse, all: allSens.checked } });
+  const ux = el('input', { type: 'checkbox', checked: !d.settings.uxDataOptOut });
+  ux.onchange = () => a.updateSettings({ uxDataOptOut: !ux.checked });
+  const model = el('select', {}, el('option', { value: 'project', textContent: "The project's model server" }), el('option', { value: 'custom', textContent: 'My own provider' }), el('option', { value: 'none', textContent: 'No model' }));
+  model.value = d.settings.model.kind;
+  const base = el('input', { type: 'text', placeholder: 'Provider URL (OpenAI-compatible)', value: d.settings.model.baseUrl ?? '' });
+  const key = el('input', { type: 'text', placeholder: 'API key', value: d.settings.model.apiKey ?? '' });
+  const name = el('input', { type: 'text', placeholder: 'Model name', value: d.settings.model.model ?? '' });
+  const saveModel = () => a.updateSettings({ model: model.value === 'custom' ? { kind: 'custom', baseUrl: base.value, apiKey: key.value, model: name.value } : { kind: model.value } });
+  for (const x of [model, base, key, name]) x.onchange = saveModel;
+  const repo = el('input', { type: 'text', value: d.settings.repositoryUrl });
+  repo.onchange = () => a.updateSettings({ repositoryUrl: repo.value });
+  settings.append(
+    el('div', { className: 'row' }, el('label', { textContent: 'Saved answers' }), reuse),
+    el('div', { className: 'row' }, el('label', { textContent: 'Reuse all sensitive information without asking' }), allSens),
+    el('div', { className: 'row' }, el('label', { textContent: 'Share UX data to improve Spoor' }), ux),
+    el('div', { className: 'row' }, el('label', { textContent: 'Language model' }), model),
+    el('div', { className: 'row' }, el('label', { textContent: '' }), base), el('div', { className: 'row' }, el('label', { textContent: '' }), key), el('div', { className: 'row' }, el('label', { textContent: '' }), name),
+    el('div', { className: 'row' }, el('label', { textContent: 'Workflow repository (or your fork)' }), repo),
+  );
+  document.querySelector('.focus')?.scrollIntoView();
+}
+render();
+</script>
+</body>
+</html>

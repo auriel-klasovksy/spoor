@@ -1,0 +1,428 @@
+[
+  {
+    "id": "first_name",
+    "label": "First name",
+    "aliases": [
+      "given name",
+      "forename"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "last_name",
+    "label": "Last name",
+    "aliases": [
+      "surname",
+      "family name"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "full_name",
+    "label": "Full name",
+    "aliases": [
+      "name",
+      "legal name",
+      "your name"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "preferred_name",
+    "label": "Preferred name",
+    "aliases": [
+      "nickname",
+      "preferred first name"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "email",
+    "label": "Email",
+    "aliases": [
+      "email address",
+      "e-mail"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "phone",
+    "label": "Phone",
+    "aliases": [
+      "phone number",
+      "mobile",
+      "telephone",
+      "cell phone"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "location",
+    "label": "Current location",
+    "aliases": [
+      "city",
+      "location",
+      "where are you based",
+      "current city"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "address",
+    "label": "Street address",
+    "aliases": [
+      "address",
+      "home address"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "postal_code",
+    "label": "Postal code",
+    "aliases": [
+      "zip code",
+      "zip",
+      "postcode"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "country",
+    "label": "Country",
+    "aliases": [
+      "country of residence"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "linkedin",
+    "label": "LinkedIn profile",
+    "aliases": [
+      "linkedin url",
+      "linkedin"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "github",
+    "label": "GitHub profile",
+    "aliases": [
+      "github url",
+      "github"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "website",
+    "label": "Personal website",
+    "aliases": [
+      "portfolio",
+      "website url",
+      "other website",
+      "portfolio url"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "current_employer",
+    "label": "Most recent employer",
+    "aliases": [
+      "current company",
+      "current employer",
+      "most recent company",
+      "company name"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "current_title",
+    "label": "Most recent job title",
+    "aliases": [
+      "current title",
+      "job title",
+      "current role",
+      "position title"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "school",
+    "label": "School",
+    "aliases": [
+      "university",
+      "college",
+      "school name",
+      "institution"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "degree",
+    "label": "Degree",
+    "aliases": [
+      "highest degree",
+      "education level",
+      "degree type"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "discipline",
+    "label": "Field of study",
+    "aliases": [
+      "major",
+      "discipline",
+      "area of study"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "graduation_year",
+    "label": "Graduation year",
+    "aliases": [
+      "year of graduation",
+      "graduation date"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "years_experience",
+    "label": "Years of experience",
+    "aliases": [
+      "how many years of experience",
+      "total experience"
+    ],
+    "kind": "fact",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "cv",
+    "label": "CV",
+    "aliases": [
+      "resume",
+      "curriculum vitae",
+      "resume cv",
+      "upload resume",
+      "attach resume"
+    ],
+    "kind": "file",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "cover_letter_file",
+    "label": "Cover letter file",
+    "aliases": [
+      "upload cover letter",
+      "attach cover letter"
+    ],
+    "kind": "file",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "cover_letter",
+    "label": "Cover letter",
+    "aliases": [
+      "cover letter text",
+      "additional information",
+      "message to hiring manager"
+    ],
+    "kind": "answer",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "why_company",
+    "label": "Why do you want to work here",
+    "aliases": [
+      "why are you interested in this company",
+      "why this role",
+      "why are you interested in this position",
+      "what interests you about"
+    ],
+    "kind": "answer",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "how_heard",
+    "label": "How did you hear about us",
+    "aliases": [
+      "how did you hear about this job",
+      "source",
+      "referral source"
+    ],
+    "kind": "answer",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "salary_expectation",
+    "label": "Salary expectation",
+    "aliases": [
+      "desired salary",
+      "expected compensation",
+      "salary requirements"
+    ],
+    "kind": "answer",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "start_date",
+    "label": "Earliest start date",
+    "aliases": [
+      "when can you start",
+      "availability",
+      "notice period"
+    ],
+    "kind": "answer",
+    "sensitive": false,
+    "origin": "builtin"
+  },
+  {
+    "id": "work_authorization",
+    "label": "Work authorization",
+    "aliases": [
+      "are you legally authorized to work",
+      "authorized to work",
+      "eligible to work",
+      "right to work"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "visa_sponsorship",
+    "label": "Visa sponsorship",
+    "aliases": [
+      "will you require sponsorship",
+      "require visa sponsorship",
+      "sponsorship for employment visa status",
+      "need sponsorship"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "gender",
+    "label": "Gender",
+    "aliases": [
+      "gender identity",
+      "sex"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "race_ethnicity",
+    "label": "Race or ethnicity",
+    "aliases": [
+      "race",
+      "ethnicity",
+      "hispanic or latino"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "veteran_status",
+    "label": "Veteran status",
+    "aliases": [
+      "protected veteran",
+      "are you a veteran"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "disability_status",
+    "label": "Disability status",
+    "aliases": [
+      "do you have a disability",
+      "disability"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "sexual_orientation",
+    "label": "Sexual orientation",
+    "aliases": [
+      "orientation"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "criminal_record",
+    "label": "Criminal record",
+    "aliases": [
+      "have you been convicted",
+      "criminal conviction",
+      "felony"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  },
+  {
+    "id": "age",
+    "label": "Age or date of birth",
+    "aliases": [
+      "date of birth",
+      "birth date",
+      "are you over 18"
+    ],
+    "kind": "fact",
+    "sensitive": true,
+    "origin": "builtin"
+  }
+]
