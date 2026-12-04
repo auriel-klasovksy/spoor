@@ -14,7 +14,7 @@ Failure
 
 A page fails when part of it is covered by no workflow and Spoor cannot work that part out (see workflows, field-understanding). Spoor then stops there and flags it, keeping fields already filled from a matching workflow or sub-workflow but filling nothing else. The user decides how to handle it:
 
-- let a language model try again, or choose one first if none is set up (see answers)
+- let the agent try again, or choose a language model first if none is set up (see answers)
 - fill the page manually
 
 Whichever they choose, the failure is counted and offered for reporting as shared-knowledge describes.
