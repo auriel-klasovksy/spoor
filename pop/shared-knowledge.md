@@ -56,6 +56,6 @@ Implementation commitments
 Deferred
 
 - How contributors are approved once development ends, given that contributing needs no account.
-- How often contributions are proposed, and whether each asks the user's permission. An occasional, permission-based contribution is one possibility.
+- How often contributions are proposed, and whether each asks the user's permission. An occasional, permission-based contribution is one possibility. Until this is decided, Spoor asks the user once after each confirmed run that learned something.
 - A legal review of UX data collection, before it begins.
 - What happens to contributions and reports once the project's server stops. Until then, users can fork the repository and report some other way. A proper solution should be in place before the project is abandoned.

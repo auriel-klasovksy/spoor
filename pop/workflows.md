@@ -4,7 +4,7 @@ Workflows
 
 Spoor learns how forms work the way case-based reasoning does: it remembers pages it has completed and reuses the closest one when it meets a page again (Aamodt & Plaza, 1994). Agent Workflow Memory applies the same idea to web agents (Wang et al., 2024).
 
-A workflow is Spoor's knowledge of how to fill one page of an application: which fields it contains, which piece of the user's information belongs in each, which fields are sensitive (see trust), and the way to the next page. An application is simply the pages a run meets, in order. Workflows are grouped by applicant tracking system but never tied to a company; a company's variation is just more pages.
+A workflow is Spoor's knowledge of how to fill one page of an application: which fields it contains, which piece of the user's information belongs in each, which fields are sensitive (see trust), and the way to the next page. An application is simply the pages a run meets, in order. Any site with a job application gets workflows. Companies that use the same applicant tracking system share its workflows, and a company's variation is just more pages; workflows are never tied to a company.
 
 Workflows describe structure only. They refer to the user's information by its meaning (see answers), never by value, so a workflow learned from one user works for everyone.
 
@@ -28,9 +28,9 @@ The cycle
 For each page, Spoor follows the four steps of case-based reasoning:
 
 1. **Retrieve.** Find the known workflows that match the page. A workflow matches when the page and the way to the next page are where it expects. Fields the page lacks do not matter, and a reworded label on a recognizably identical field is still the same field.
-2. **Reuse.** Replay the best match. Matches are ranked by how many of the page's fields they fill, then by evidence of success (see shared-knowledge); among equals, one learned on the device comes first. If a replay cannot complete the page, that counts against the workflow and Spoor tries the next match. Whatever the replays leave unfilled goes on to Revise, with their descriptions as hints.
+2. **Reuse.** Replay the best match. Matches are ranked by how many of the page's fields they fill, then by evidence of success (see shared-knowledge). A workflow learned on the device is ranked like any other. If a replay cannot complete the page, that counts against the workflow and Spoor tries the next match. Whatever the replays leave unfilled goes on to Revise, with their descriptions as hints.
 3. **Revise.** Whatever the best match does not cover is new: a page nothing matches, or fields the best match does not know. Spoor works it out as field-understanding describes. A page that still cannot be worked out is a failure (see fill-experience).
-4. **Retain.** After a successful run, every page Spoor worked out or the user filled becomes a new workflow beside the existing ones; nothing is replaced. A run is successful when the user approved it and the site confirmed the submission. The user's information learned along the way stays on the device (see answers).
+4. **Retain.** After a successful run, every page Spoor worked out or the user filled becomes a new workflow beside the existing ones; nothing is replaced. A run is successful when the user approved it and the site confirmed the submission; if Spoor cannot tell whether the site confirmed it, it asks the user. The user's information learned along the way stays on the device (see answers).
 
 A workflow learned on a device is used there right away. It reaches other users only through shared-knowledge. A workflow learned from a page the user filled by hand may be imperfect, since Spoor may not reliably identify the fields the user filled; its ratings show how well it does.
 
