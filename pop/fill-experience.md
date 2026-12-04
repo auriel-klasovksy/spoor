@@ -2,7 +2,7 @@ Type: POP Intent
 
 Fill Experience
 
-The user reaches a form by sharing a link to the app, opening a link with it, entering a URL, or browsing inside the app and pressing a button. The form opens inside the app.
+The user reaches a form in their browser and presses Spoor's button. Once Spoor is its own app (see product), they can also share a link to it or open a link with it, and the form opens inside the app.
 
 Most of the time, Spoor fills each page by replaying a known workflow for it (see workflows). Pages it has not seen are worked out as described in field-understanding. Values it cannot fill confidently are offered as described in answers.
 

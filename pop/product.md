@@ -16,7 +16,7 @@ Spoor must stay useful after its creator stops supporting it. With only the shar
 
 Core ideas
 
-- Use from the phone is instant: the user shares a link and Spoor fills the form (see fill-experience).
+- Use from the phone is quick: on a form, the user presses Spoor's button, and once Spoor is its own app, sharing a link is enough (see fill-experience).
 - Spoor learns how each site's forms work, not just who the user is (see workflows).
 - Nothing is submitted without the user's approval (see trust).
 - The cost of intelligence falls over time, because known workflows replay without a model (see workflows).
@@ -33,6 +33,7 @@ Deferred:
 - finding jobs for people
 - forms outside job applications
 - the order in which applicant tracking systems are supported, beyond starting with the simplest ones
+- iOS
 - serving AI assistants, which is a high priority; there, approval and any other required interaction happen through widgets
 
 ---
@@ -48,6 +49,6 @@ The name should pass a trademark check before it is relied on.
 Implementation commitments
 
 - One shared engine, written in TypeScript, fills forms on every platform. Reason: the same engine can later power browser extensions, and a single implementation cannot drift between platforms.
-- Native apps host the engine, Kotlin on Android and Swift on iOS. Reason: instant use from the phone's share sheet is a requirement, and share extensions are native on both platforms.
-- The prototype is an Android app. Reason: the creator's own phone, which they are applying to jobs with, is Android.
+- The prototype runs on Android. Reason: the creator's own phone, which they are applying to jobs with, is Android.
+- On Android, Spoor runs first as a Firefox extension, and later as its own app built on GeckoView, Firefox's engine, with the same extension built in. Reason: filling other sites' forms needs a real browser's extension powers, such as running inside embedded frames, which Android's WebView does not give an app; the first real application failed on exactly that. A GeckoView app keeps those powers while making Spoor an ordinary app with its own place in the share sheet. A Chromium fork was rejected as too costly to maintain, and a remote browser as breaking local-first. Reconsider if a control test on real application forms shows the extension cannot work them.
 - Once serving AI assistants is built, Spoor is available to them through MCP. Reason: MCP is how existing AI systems use plugins, so Spoor can become part of them.

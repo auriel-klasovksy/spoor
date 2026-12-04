@@ -2,7 +2,7 @@
 
 Spoor is a local-first agent that fills repetitive online forms for you. It starts with job applications.
 
-Share a job link from your phone, and Spoor opens the form, fills it in and waits for your approval. Nothing is submitted until you approve it.
+Open a job application on your phone, press Spoor's button, and Spoor fills it in and waits for your approval. Nothing is submitted until you approve it.
 
 > **Status:** prototype. The engine, the project server and an Android host are derived from the intent documents; see [POP-DECISIONS.md](POP-DECISIONS.md) for how to run them and the decisions the implementation had to make.
 
@@ -38,5 +38,5 @@ The intent documents are in [`pop/`](pop/):
 ## Planned architecture
 
 - A single form-filling engine in TypeScript, shared by every platform.
-- Native apps that host the engine: Kotlin on Android, for the prototype, and Swift on iOS. Instant use from the phone's share sheet is a requirement.
+- On Android, first a Firefox extension, then an app built on GeckoView (Firefox's engine) with the same extension inside, so Spoor gets its own place in the share sheet. Android's WebView can't reach forms inside embedded frames, which is where many applications live.
 - An MCP server, so that AI assistants can apply through Spoor, once serving them is built.
