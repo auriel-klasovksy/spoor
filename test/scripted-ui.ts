@@ -12,7 +12,6 @@ export interface Script {
   guess?: (f: PageField, guesses: string[]) => string | null;
   /** Called while the user reviews a page; they may fill fields on the site. Return false to refuse. */
   approve?: (step: { label: string; kind: StepKind }) => boolean | void;
-  confirmProfile?: (items: { meaning: MeaningId; value: string }[]) => MeaningId[];
   failure?: (info: FailureInfo) => 'model' | 'manual' | 'stop';
   chooseModel?: () => ModelSetting | null;
   report?: (r: Report) => { send: boolean; note?: string };
@@ -57,11 +56,6 @@ export class ScriptedUI implements FillUI {
   }
   async flagField(f: PageField, reason: string) {
     this.say(`flagged "${f.locator.label}" for the user (${reason})`);
-  }
-  async confirmProfile(items: { meaning: MeaningId; label: string; value: string }[]) {
-    const ok = this.script.confirmProfile?.(items) ?? items.map((i) => i.meaning);
-    this.say(`asked to confirm ${items.map((i) => `${i.label}="${i.value}"`).join(', ')} -> accepted ${ok.length}`);
-    return ok;
   }
   async approvePage(step: { label: string; kind: StepKind }) {
     const r = this.script.approve?.(step);

@@ -110,7 +110,9 @@ export class FillSession {
     // Sub-workflows are reused wherever they appear.
     let uncovered = page.fields.filter((f) => !known.has(f.ref));
     for (const [ref, wf] of library.matchSubWorkflows(uncovered)) {
-      known.set(ref, { field: page.fields.find((f) => f.ref === ref)!, meaning: wf.meaning, sensitive: isSensitive(this.d.answers, wf.meaning, wf.sensitive), source: 'sub-workflow' });
+      const k: Known = { field: page.fields.find((f) => f.ref === ref)!, meaning: wf.meaning, sensitive: isSensitive(this.d.answers, wf.meaning, wf.sensitive), source: 'sub-workflow' };
+      known.set(ref, k);
+      await this.fill(k, page); // a sub-workflow is a matching workflow: its fills are kept on failure
     }
     uncovered = page.fields.filter((f) => !known.has(f.ref));
 
@@ -124,7 +126,7 @@ export class FillSession {
       let r = await understand({ page, fields: uncovered, needStep: !step, descriptions, embedder: this.d.embedder, answers: this.d.answers, model: this.model, ui });
       let reported = false;
       while (!r.ok) {
-        // Failure: stop here, keep what the matching workflow filled, fill nothing else.
+        // Failure: stop here, keep what matching workflows and sub-workflows filled, fill nothing else.
         const info: FailureInfo = {
           url: page.url, company: companyOf(page), ats,
           unresolvedFields: r.unresolved.map((f) => f.locator.label),
@@ -164,9 +166,9 @@ export class FillSession {
       }
     }
 
-    // Fill what was not filled by the replay (sub-workflows and understood fields).
+    // Fill the fields that were worked out.
     if (!manual) {
-      for (const k of known.values()) if (k.source !== 'replay') await this.fill(k, page);
+      for (const k of known.values()) if (k.source === 'understood') await this.fill(k, page);
     }
 
     // Approval, on the site itself.
@@ -284,13 +286,13 @@ export class FillSession {
   }
 
   /**
-   * Reads the approved page: new information is confirmed before entering the profile,
-   * answers to recurring questions go to the answer bank. Returns refs the user corrected.
+   * Reads the approved page. Approving the page confirms what the user entered by hand, so
+   * it enters the profile; answers to recurring questions go to the answer bank. Returns
+   * refs the user corrected.
    */
   private async learn(known: Map<string, Known>): Promise<Set<string>> {
-    const { answers, driver, ui } = this.d;
+    const { answers, driver } = this.d;
     const corrected = new Set<string>();
-    const toConfirm: { meaning: MeaningId; label: string; value: string }[] = [];
     for (const k of known.values()) {
       const v = await driver.readValue(k.field.ref);
       if (k.filled !== undefined && v !== k.filled) corrected.add(k.field.ref);
@@ -300,13 +302,9 @@ export class FillSession {
       const saved = answers.lookup(k.meaning);
       if (meaning.kind === 'answer') {
         if (saved?.value !== v) await answers.addAnswer(k.meaning, v);
-      } else if (saved?.value !== v && !toConfirm.some((t) => t.meaning === k.meaning)) {
-        toConfirm.push({ meaning: k.meaning, label: meaning.label, value: v });
+      } else if (saved?.value !== v) {
+        await answers.setProfile(k.meaning, v);
       }
-    }
-    if (toConfirm.length) {
-      const accepted = new Set(await ui.confirmProfile(toConfirm));
-      for (const t of toConfirm) if (accepted.has(t.meaning)) await answers.setProfile(t.meaning, t.value);
     }
     return corrected;
   }

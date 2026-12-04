@@ -44,8 +44,9 @@ test('first run: the user fills the form, Spoor learns structure and information
   assert.equal(result.status, 'submitted');
   assert.equal(site.submissions.length, 1);
   assert.equal(site.submissions[0].email, 'ada@example.com');
-  // Profile facts were confirmed before entering the profile; answers went to the bank.
-  assert.ok(ui.log.some((l) => l.startsWith('asked to confirm') && l.includes('ada@example.com')));
+  // Approving the page confirmed what the user typed: it entered the profile with no
+  // separate prompt; answers went to the bank.
+  assert.ok(!ui.log.some((l) => l.startsWith('asked to confirm')));
   assert.equal(spoor.answers.lookup('email')?.value, 'ada@example.com');
   assert.equal(spoor.answers.lookup('why_company')?.source, 'bank');
   // Sensitive fields were flagged for the user, never guessed.

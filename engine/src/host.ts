@@ -56,7 +56,7 @@ export class RemotePageDriver implements PageDriver {
 }
 
 const UI_METHODS: (keyof FillUI)[] = [
-  'askField', 'askStep', 'askSensitivity', 'proposeValue', 'chooseGuess', 'flagField', 'confirmProfile',
+  'askField', 'askStep', 'askSensitivity', 'proposeValue', 'chooseGuess', 'flagField',
   'approvePage', 'onFailure', 'chooseModel', 'offerReport', 'signIn', 'askSubmissionConfirmed', 'askContribute', 'openDashboard',
 ];
 

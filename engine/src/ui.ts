@@ -42,8 +42,6 @@ export interface FillUI {
   chooseGuess(field: PageField, guesses: string[]): Promise<string | null>;
   /** A field the user must fill on the page themselves. */
   flagField(field: PageField, reason: 'missing' | 'sensitive-missing' | 'unsure-option'): Promise<void>;
-  /** New information, to confirm before it enters the profile. Returns the accepted meanings. */
-  confirmProfile(items: { meaning: MeaningId; label: string; value: string }[]): Promise<MeaningId[]>;
   /** The user reviews the page on the site and approves leaving it. False stops the run. */
   approvePage(step: { label: string; kind: StepKind }): Promise<boolean>;
   /** A page failed. */

@@ -134,6 +134,10 @@ export class DomPageDriver implements PageDriver {
         if (kind) steps.push({ ref, label, kind });
       }
     }
+    // A page with no fields has nothing to submit: "Apply" on a job posting leads to the form.
+    if (fields.length === 0) {
+      for (const s of steps) if (s.kind === 'submit' && !/\b(submit|send|complete|finish)\b/i.test(s.label)) s.kind = 'next';
+    }
 
     return {
       url, host,

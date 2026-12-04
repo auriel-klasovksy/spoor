@@ -123,7 +123,7 @@ export class WorkflowLibrary {
 
   /**
    * Retrieve: the workflows that match the page, ranked by how many of its fields they
-   * fill, then evidence of success, then device-learned first.
+   * fill, then evidence of success. Device-learned workflows rank like any other.
    */
   retrieve(page: PageSnapshot, ats: string): Match[] {
     const matches: Match[] = [];
@@ -140,8 +140,7 @@ export class WorkflowLibrary {
     }
     return matches.sort((a, b) =>
       b.fills.size - a.fills.size ||
-      b.evidence - a.evidence ||
-      (a.workflow.origin === 'device' ? 0 : 1) - (b.workflow.origin === 'device' ? 0 : 1));
+      b.evidence - a.evidence);
   }
 
   /** Known sub-workflows reused wherever they appear: covers page fields no workflow covered. */

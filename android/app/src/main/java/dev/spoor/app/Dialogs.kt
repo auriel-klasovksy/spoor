@@ -82,16 +82,6 @@ class Dialogs(private val context: Context, private val activity: MainActivity) 
                     .setNegativeButton("Not sensitive") { _, _ -> done("false") }.show()
             }
 
-            "confirmProfile" -> {
-                val items = args.getJSONArray(0)
-                val labels = Array(items.length()) { items.getJSONObject(it).let { o -> "${o.getString("label")}: ${o.getString("value")}" } }
-                val checked = BooleanArray(items.length()) { true }
-                dialog("Save to your information?").setMultiChoiceItems(labels, checked) { _, i, c -> checked[i] = c }
-                    .setPositiveButton("Save") { _, _ ->
-                        done(JSONArray((0 until items.length()).filter { checked[it] }.map { items.getJSONObject(it).getString("meaning") }).toString())
-                    }.setNegativeButton("Don't save") { _, _ -> done("[]") }.show()
-            }
-
             "onFailure" -> {
                 val info = args.getJSONObject(0)
                 val modelLabel = if (info.getBoolean("hasModel")) "Let a language model try again" else "Choose a language model and try"
