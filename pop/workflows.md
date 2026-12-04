@@ -27,7 +27,7 @@ The cycle
 
 For each page, Spoor follows the four steps of case-based reasoning:
 
-1. **Retrieve.** Find the known workflows that match the page. A workflow matches when the page and the way to the next page are where it expects. Fields the page lacks do not matter, and a reworded label on a recognizably identical field is still the same field.
+1. **Retrieve.** Find the known workflows of the page's applicant tracking system that match the page. A workflow matches when the page and the way to the next page are where it expects. Fields the page lacks do not matter, and a reworded label on a recognizably identical field is still the same field.
 2. **Reuse.** Replay the best match. Matches are ranked by how many of the page's fields they fill, then by evidence of success (see shared-knowledge). A workflow learned on the device is ranked like any other. If a replay cannot complete the page, that counts against the workflow and Spoor tries the next match.
 3. **Revise.** Whatever the replays leave unfilled is new: a page nothing matches, or fields no replay knows. The agent works it out as field-understanding describes.
 4. **Retain.** After a successful run, every page the agent wrote a replay for, whether it worked the page out or learned it from the user (see field-understanding), becomes a new workflow beside the existing ones; nothing is replaced. A run is successful when the user approved it and the site confirmed the submission; if Spoor cannot tell whether the site confirmed it, it asks the user. The user's information learned along the way stays on the device (see answers).
