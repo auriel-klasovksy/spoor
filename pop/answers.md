@@ -20,9 +20,9 @@ The user manages all of their information in a dashboard, including editing save
 
 Building the profile
 
-The profile grows from what the user does. On the first form, the user fills in the form itself, and Spoor learns from it. Spoor has no form of its own for the user to fill: its goal is to help users fill forms, not to give them more forms to fill.
+The profile grows from what the user does, which is also how onboarding works. On the first form, the user fills in the form itself, and Spoor learns from it. Spoor has no form of its own for the user to fill: its goal is to help users fill forms, not to give them more forms to fill.
 
-Any new information requires the user's confirmation before it enters the profile. Answers to recurring questions enter the answer bank without it.
+Any new information requires the user's confirmation before it enters the profile. Approving a page confirms whatever the user entered on it by hand, whether they filled all of it or only part, even if the site later rejects the submission. Answers to recurring questions enter the answer bank without it.
 
 Deferred
 

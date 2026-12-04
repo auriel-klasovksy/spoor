@@ -24,7 +24,7 @@ Core ideas
 
 Scope
 
-Job application forms come first, organized around applicant tracking systems rather than individual company websites (see workflows).
+For now, Spoor fills only job application forms, on any site that has one; companies that share an applicant tracking system share its workflows (see workflows).
 
 Deferred:
 
