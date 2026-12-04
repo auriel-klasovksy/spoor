@@ -4,7 +4,7 @@ Spoor is a local-first agent that fills repetitive online forms for you. It star
 
 Share a job link from your phone, and Spoor opens the form, fills it in and waits for your approval. Nothing is submitted until you approve it.
 
-> **Status:** design stage. The repository currently holds the product's intent documents. There is no code yet.
+> **Status:** prototype. The engine, the project server and an Android host are derived from the intent documents; see [POP-DECISIONS.md](POP-DECISIONS.md) for how to run them and the decisions the implementation had to make.
 
 ## How it works
 
