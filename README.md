@@ -21,7 +21,9 @@ The name comes from tracking: *spoor* is the trail an animal leaves behind, whic
 
 ## Design documents
 
-The intended behavior is described in [`pop/`](pop/):
+Spoor is specified using [POP](https://github.com/auriel-klasovksy/pop-capability) (Prompt Oriented Programming), a documentation framework for intent alignment. In POP, a set of human-readable intent documents is the software's source of truth, and the implementation is derived from them. When Spoor's behavior needs to change, these documents change first, and the code follows.
+
+The intent documents are in [`pop/`](pop/):
 
 | Document | What it covers |
 | --- | --- |
