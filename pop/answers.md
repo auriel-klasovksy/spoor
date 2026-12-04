@@ -32,7 +32,7 @@ Deferred
 
 Reusing answers
 
-By default, Spoor asks before reusing a saved answer from the answer bank. The user can switch this to always accept. Profile information and files are filled without asking, since the user already confirmed them. Sensitive answers have their own setting (see trust).
+By default, Spoor asks before reusing a saved answer from the answer bank. The user can switch this to always accept. Profile information and files are filled without asking, since the user already confirmed them. Each file meaning holds one file. Sensitive answers have their own setting (see trust).
 
 ---
 

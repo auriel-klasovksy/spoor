@@ -4,7 +4,7 @@ Workflows
 
 Spoor learns how forms work the way case-based reasoning does: it remembers pages it has completed and reuses the closest one when it meets a page again (Aamodt & Plaza, 1994). Agent Workflow Memory applies the same idea to web agents (Wang et al., 2024).
 
-A workflow is Spoor's knowledge of how to fill one page of an application: which fields it contains, which piece of the user's information belongs in each, which fields are sensitive (see trust), the steps that reach them, such as pressing "Apply" or entering an embedded frame, and the way to the next page. An application is simply the pages a run meets, in order. Any site with a job application gets workflows. Companies that use the same applicant tracking system share its workflows, and a company's variation is just more pages; workflows are never tied to a company.
+A workflow is Spoor's knowledge of how to fill one page of an application: which fields it contains, which piece of the user's information belongs in each, which fields are sensitive (see trust), the steps that reach them, such as pressing "Apply" or entering an embedded frame, and the way to the next page. An application is simply the pages a run meets, in order. Any site with a job application gets workflows. Each workflow belongs to an applicant tracking system, and companies that use the same system share its workflows; a company's own application form counts as a system of its own. A company's variation is just more pages; workflows are never tied to a company.
 
 Workflows describe structure only. They refer to the user's information by its meaning (see answers), never by value, so a workflow learned from one user works for everyone.
 

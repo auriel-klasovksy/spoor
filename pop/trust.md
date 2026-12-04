@@ -4,7 +4,7 @@ Trust
 
 Every submission requires the user's approval: a single action after reviewing the filled form.
 
-The user also approves each page before Spoor leaves it, whether by moving to the next page or by another step that changes something on the site, such as saving it. The user reviews each page on the site itself, so Spoor needs no form display of its own. Refining approval for steps that change the site is deferred until Spoor has other users.
+The user also approves each page before Spoor leaves it, whether by moving to the next page or by another step that changes something on the site, such as saving it. The user reviews each page on the site itself, so Spoor needs no form display of its own. Steps that only reach the form, such as pressing "Apply" on a job posting, need no approval. Refining approval for steps that change the site is deferred until Spoor has other users.
 
 Blanket approval, where Spoor submits without asking, is deferred. It will be considered only after about a year of data shows it to be the better way.
 
