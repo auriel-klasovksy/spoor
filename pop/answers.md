@@ -6,21 +6,23 @@ Spoor keeps the user's information on the user's device: their profile, their fi
 
 If the platform offers a native backup, Spoor's information is included in it. Spoor builds no backup of its own.
 
-This document owns the meanings by which that information is known, such as "email" or "most recent employer". Workflows refer to the user's information only through these meanings. New meanings can be added through the shared repository (see shared-knowledge).
+This document owns the meanings by which that information is known, such as "email" or "most recent employer". Every meaning says whether it is sensitive, as "visa sponsorship" is (see trust). Workflows refer to the user's information only through these meanings.
+
+New meanings can be added through the shared repository (see shared-knowledge). A field that matches no known meaning gets a new one on the device, shared when a workflow that uses it is contributed. Equivalent new meanings from different users are merged when contributed; if they disagree on sensitivity, the merged meaning is sensitive.
 
 ---
 
 Dashboard
 
-The user manages all of their information in a dashboard. They can open it directly, or reach it by correcting a bad proposal while filling a form; the second is expected to be the common path.
+The user manages all of their information in a dashboard, including editing saved answers. They can open it directly, or reach it by correcting a bad proposal while filling a form; the second is expected to be the common path.
 
 ---
 
 Building the profile
 
-The profile grows from what the user does. On the first form, the user fills in their own information, and Spoor learns it.
+The profile grows from what the user does. On the first form, the user fills in the form itself, and Spoor learns from it. Spoor has no form of its own for the user to fill: its goal is to help users fill forms, not to give them more forms to fill.
 
-Any new information requires the user's confirmation before it enters the profile.
+Any new information requires the user's confirmation before it enters the profile. Answers to recurring questions enter the answer bank without it.
 
 Deferred
 
@@ -30,7 +32,7 @@ Deferred
 
 Reusing answers
 
-By default, Spoor asks before reusing a saved answer. The user can switch this to always accept.
+By default, Spoor asks before reusing a saved answer. The user can switch this to always accept. Sensitive answers have their own setting (see trust).
 
 ---
 
@@ -38,7 +40,7 @@ Uncertain values
 
 Some fields have no single right answer, such as free-text questions or values that vary widely between applications.
 
-For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. The user's choice is added to the answer bank.
+For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. If the model cannot produce three, Spoor shows the ones it has. The user's choice is added to the answer bank.
 
 Fields that must never be guessed are owned by trust.
 

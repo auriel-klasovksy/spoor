@@ -2,7 +2,9 @@ Type: POP Intent
 
 Workflows
 
-A workflow is Spoor's knowledge of how to complete an application on one applicant tracking system: which pages appear, in what order, which fields they contain, and which piece of the user's information belongs in each field. Variations of individual companies are layered on top of it.
+Spoor learns how forms work the way case-based reasoning does: it remembers pages it has completed and reuses the closest one when it meets a page again (Aamodt & Plaza, 1994). Agent Workflow Memory applies the same idea to web agents (Wang et al., 2024).
+
+A workflow is Spoor's knowledge of how to fill one page of an application: which fields it contains, which piece of the user's information belongs in each, which fields are sensitive (see trust), and the way to the next page. An application is simply the pages a run meets, in order. Workflows are grouped by applicant tracking system but never tied to a company; a company's variation is just more pages.
 
 Workflows describe structure only. They refer to the user's information by its meaning (see answers), never by value, so a workflow learned from one user works for everyone.
 
@@ -16,25 +18,40 @@ Two forms of the same workflow
 
 Every workflow exists in two forms:
 
-- a replay, which completes the form directly and quickly without any model
-- a short plain-language description, which a language model uses to repair the workflow when its replay fails, or to use it as part of another workflow
-
-Before replaying, Spoor confirms that the page still matches what the workflow expects. A mismatch is a failure (see fill-experience).
+- a replay, which fills the page directly and quickly without any model
+- a short plain-language description, which a language model uses when it works out a page (see fill-experience), or to use it as part of another workflow
 
 ---
 
-Learning
+The cycle
 
-Spoor learns new workflows, and repairs broken ones, from successful runs only. A run is successful when the user approved it and the site confirmed the submission.
+For each page, Spoor follows the four steps of case-based reasoning:
 
-This includes runs the user filled by hand. Spoor learns both the workflow and the user's information from them; the information stays on the device (see answers).
+1. **Retrieve.** Find the known workflows that match the page. A workflow matches when the page and the way to the next page are where it expects. Fields the page lacks do not matter, and a reworded label on a recognizably identical field is still the same field.
+2. **Reuse.** Replay the best match. Matches are ranked by how many of the page's fields they fill, then by evidence of success (see shared-knowledge); among equals, one learned on the device comes first. If a replay cannot complete the page, that counts against the workflow and Spoor tries the next match. Whatever the replays leave unfilled goes on to Revise, with their descriptions as hints.
+3. **Revise.** Whatever the best match does not cover is new: a page nothing matches, or fields the best match does not know. Spoor works it out as field-understanding describes. A page that still cannot be worked out is a failure (see fill-experience).
+4. **Retain.** After a successful run, every page Spoor worked out or the user filled becomes a new workflow beside the existing ones; nothing is replaced. A run is successful when the user approved it and the site confirmed the submission. The user's information learned along the way stays on the device (see answers).
 
-A workflow learned or repaired on a device is used on that device right away, ahead of the shared version. It reaches other users only through shared-knowledge.
+A workflow learned on a device is used there right away. It reaches other users only through shared-knowledge. A workflow learned from a page the user filled by hand may be imperfect, since Spoor may not reliably identify the fields the user filled; its ratings show how well it does.
 
-The approach follows Agent Workflow Memory (Wang et al., 2024).
+Workflows that keep doing badly are eventually forgotten, so the library does not fill up with poor or outdated pages (Smyth & Keane, 1995). When to forget is left to implementation.
+
+---
+
+Implementation commitments
+
+- Workflows follow case-based reasoning. Reason: it is a simple, standard, research-grounded structure that is easy to understand and explain, and it replaced a growing pile of special-case rules. Reconsider it if the cycle starts needing exceptions of its own.
 
 ---
 
 Deferred
 
 - Whether a replay is code or data that the engine interprets. Implementation should choose whichever is easier within the limits above, and may find better ideas.
+
+---
+
+References
+
+- Aamodt, A. and Plaza, E. (1994). Case-Based Reasoning: Foundational Issues, Methodological Variations, and System Approaches. AI Communications, 7(1), 39–59.
+- Smyth, B. and Keane, M. T. (1995). Remembering To Forget: A Competence-Preserving Case Deletion Policy for Case-Based Reasoning Systems. Proceedings of IJCAI-95.
+- Wang, Z. Z., Mao, J., Fried, D. and Neubig, G. (2024). Agent Workflow Memory. arXiv:2409.07429.

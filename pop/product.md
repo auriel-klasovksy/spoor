@@ -31,7 +31,6 @@ Deferred:
 - finding jobs for people
 - forms outside job applications
 - the order in which applicant tracking systems are supported, beyond starting with the simplest ones
-- which platform ships first; Android is likely, but not a commitment
 - serving AI assistants, which is a high priority; there, approval and any other required interaction happen through widgets
 
 ---
@@ -48,4 +47,5 @@ Implementation commitments
 
 - One shared engine, written in TypeScript, fills forms on every platform. Reason: the same engine can later power browser extensions, and a single implementation cannot drift between platforms.
 - Native apps host the engine, Kotlin on Android and Swift on iOS. Reason: instant use from the phone's share sheet is a requirement, and share extensions are native on both platforms.
-- Spoor is available to AI assistants through MCP. Reason: MCP is how existing AI systems use plugins, so Spoor can become part of them.
+- The prototype is an Android app. Reason: the creator's own phone, which they are applying to jobs with, is Android.
+- Once serving AI assistants is built, Spoor is available to them through MCP. Reason: MCP is how existing AI systems use plugins, so Spoor can become part of them.
