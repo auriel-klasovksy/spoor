@@ -2,13 +2,13 @@ Type: POP Intent
 
 Field Understanding
 
-When no known workflow covers a page, or a matched page has fields its workflow does not know (see workflows), an agent works it out: a language model that acts on the page itself. It finds the application form wherever the site puts it, such as inside an embedded frame or behind an "Apply" button. It works out what each field asks for and connects it to the meaning of the user's information, or to a new meaning if none fits (see answers). And it finds the way to the next page. It is given the descriptions of every matching workflow (see workflows), and may combine them or reuse one as it is.
+When no known workflow covers a page, or a matched page has fields its workflow does not know (see workflows), an agent works it out: a language model that acts on the page itself. It finds the application form wherever the site puts it, such as inside an embedded frame or behind an "Apply" button. It works out what each field asks for and connects it to the meaning of the user's information, or to a new meaning if none fits (see answers). And it finds the way to the next page. It is given the descriptions of every matching workflow, or on a page nothing matches, those of workflows from the same site (see workflows), and may combine them or reuse one as it is.
 
-The agent works with the page's structure and with meanings, never with the user's information: Spoor fills the values on the device (see answers, trust). The steps the agent takes are recorded, so the way it found becomes part of a workflow and no one needs the agent for that page again.
+The agent's steps are Spoor's steps: leaving the page or changing something on the site needs the user's approval like any other (see trust). The agent never sees the user's information: values in the page's fields are hidden from it, whoever filled them, and Spoor fills the values on the device (see answers). From what it learns, the agent writes the page's replay (see workflows), so no one needs the agent for that page again.
 
-The device recognises and replays what is already known, and fills the user's information. It does not decide alone on a page no workflow covers.
+A field the agent cannot identify confidently is left for the user to fill on the site. When the user fills fields by hand, or completes a page the agent could not, the agent afterwards works out what each field means and writes the replay from the steps the user took, so the page still becomes a workflow. A page fails only when the agent cannot find its form or the way to the next page (see fill-experience).
 
-If the agent is not confident what a field is, Spoor asks the user. Without a model, Spoor can only replay known workflows. Spoor cannot work out a page when the agent cannot find the form or the way to the next page, or when the user does not say what a field is. What it learns this way is structure only; the field's value belongs to answers.
+Without a model, Spoor replays known workflows and learns the user's information for fields it recognises, but learns no new workflows.
 
 What Spoor understands is provisional until a successful run makes it part of a workflow (see workflows).
 

@@ -4,6 +4,8 @@ Product
 
 Spoor is an agent that fills repetitive forms on the user's behalf.
 
+Its main goal is to let a language model generate reusable scripts that fill job applications (see workflows). Everything else serves that goal by making Spoor pleasant and safe to use.
+
 It begins with job applications, because that is where the repetition hurts most and where its creator is currently applying. Finding jobs for people may follow later; it is deferred and should not shape the first version.
 
 Spoor is local-first and is built to remain sustainable as a small, persistent side project. Everything that can run on the user's device does. What it learns about websites is shared openly (see shared-knowledge).

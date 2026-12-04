@@ -32,7 +32,7 @@ Users are never asked to rate a workflow. Its rating is inferred from what happe
 
 - approved without changes: success
 - approved after the user corrected fields: partial success
-- could not complete the page: failure
+- its replay could not complete the page: failure
 
 Evidence of success decides between workflows that match a page equally well, such as an accepted one and new contributions (see workflows). A workflow with a short perfect record ranks below one with a long, nearly perfect record.
 

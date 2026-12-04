@@ -26,4 +26,4 @@ Answers to sensitive questions come only from information the user has provided.
 
 Workflow safety
 
-A workflow, whatever its source, can never send the user's information anywhere other than the form being filled, and can never submit without approval. The same holds for the agent that works out a page (see field-understanding).
+A workflow, whatever its source, can never send the user's information anywhere other than the form being filled, and can never submit without approval. The same holds for the scripts the agent writes and for the agent itself (see field-understanding).

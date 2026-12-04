@@ -40,15 +40,15 @@ Uncertain values
 
 Some fields have no single right answer, such as free-text questions or values that vary widely between applications.
 
-For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. If a saved answer exists, Spoor proposes it instead of guessing. If the model cannot produce three, Spoor shows the ones it has. The user's choice is added to the answer bank.
+For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. To write them, the model may be given the user's non-sensitive information; sensitive information never goes to any model (see trust). This differs from the agent that works out pages, which never sees the user's information because what it writes is shared (see field-understanding). If a saved answer exists, Spoor proposes it instead of guessing. If the model cannot produce three, Spoor shows the ones it has. The user's choice is added to the answer bank.
 
 Fields that must never be guessed are owned by trust.
 
 ---
 
-Writing
+Language models
 
-Writing free-form answers requires a language model. Access to one is offered in stages:
+Writing free-form answers, and the agent that works out new pages (see field-understanding), require a language model. Access to one is offered in stages:
 
 1. At first, the project provides a model server to get things going, and Spoor uses it by default.
 2. Users may then use the model provider of their choice.
