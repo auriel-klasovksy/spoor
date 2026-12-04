@@ -6,7 +6,7 @@ Spoor keeps the user's information on the user's device: their profile, their fi
 
 If the platform offers a native backup, Spoor's information is included in it. Spoor builds no backup of its own.
 
-This document owns the meanings by which that information is known, such as "email" or "most recent employer". Every meaning says whether it is sensitive, as "visa sponsorship" is (see trust). Workflows refer to the user's information only through these meanings.
+This document owns the meanings by which that information is known, such as "email" or "most recent employer". Every meaning says whether it is sensitive, as "visa sponsorship" is (see trust), and whether it is profile information, a file, or an answer to a recurring question. A new meaning for a free-text field is an answer; any other new meaning is profile information or a file. Workflows refer to the user's information only through these meanings.
 
 New meanings can be added through the shared repository (see shared-knowledge). A field that matches no known meaning gets a new one on the device, shared when a workflow that uses it is contributed. Equivalent new meanings from different users are merged when contributed; if they disagree on sensitivity, the merged meaning is sensitive.
 
@@ -32,7 +32,7 @@ Deferred
 
 Reusing answers
 
-By default, Spoor asks before reusing a saved answer. The user can switch this to always accept. Sensitive answers have their own setting (see trust).
+By default, Spoor asks before reusing a saved answer from the answer bank. The user can switch this to always accept. Profile information and files are filled without asking, since the user already confirmed them. Sensitive answers have their own setting (see trust).
 
 ---
 
@@ -40,7 +40,7 @@ Uncertain values
 
 Some fields have no single right answer, such as free-text questions or values that vary widely between applications.
 
-For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. If the model cannot produce three, Spoor shows the ones it has. The user's choice is added to the answer bank.
+For these, Spoor uses a language model to offer three to five ranked guesses that differ meaningfully from each other, presented together so the user can pick one quickly. If a saved answer exists, Spoor proposes it instead of guessing. If the model cannot produce three, Spoor shows the ones it has. The user's choice is added to the answer bank.
 
 Fields that must never be guessed are owned by trust.
 
@@ -50,7 +50,7 @@ Writing
 
 Writing free-form answers requires a language model. Access to one is offered in stages:
 
-1. At first, the project provides a model server to get things going.
+1. At first, the project provides a model server to get things going, and Spoor uses it by default.
 2. Users may then use the model provider of their choice.
 3. A paid subscription may also be offered.
 
