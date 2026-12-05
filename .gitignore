@@ -6,3 +6,4 @@ android/app/build/
 android/app/src/main/assets/
 .server-data/
 android/local.properties
+android/.kotlin/
